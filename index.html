@@ -1,1 +1,438 @@
-Hello World
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beste Küçük portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a backend software engineer, styled as a pastel pink and lavender pixel-art retro desktop with windows that minimize and close, folders and a pixel robot mascot. Visitors read about skills, work projects, a publication, AI projects in progress and contact links. Kawaii Y2K computer aesthetic, like an old operating system desktop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg1:light-dark(#f8c4dc,#1d0e22);--bg2:light-dark(#c4c6f4,#2a1235);
+--grid:light-dark(rgba(255,255,255,.75),rgba(242,128,190,.22));
+--win:light-dark(#ffffff,#2b1633);--win2:light-dark(#f3efff,#3a1d44);
+--ink:light-dark(#36214b,#fbe6f2);--soft:light-dark(#6b5785,#d9b8d0);
+--line:light-dark(#4a3470,#f08cc0);
+--t1:light-dark(#9aa8f2,#6a2f6c);--t2:light-dark(#f2a6cf,#a3437f);
+--pink:light-dark(#e2458c,#ff7ab8);--lav:light-dark(#a58df0,#b79cf5);
+--chip:light-dark(#fde3f0,#4a2152);--star:#f7d65c;--shadow:light-dark(rgba(74,52,112,.35),rgba(0,0,0,.55))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;
+background-color:var(--bg1);
+background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px),linear-gradient(180deg,var(--bg1),var(--bg2));
+background-size:44px 44px,44px 44px,100% 100%;background-attachment:fixed}
+h1,h2,h3,.px{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--pink)}
+img,svg{max-width:100%}
+
+/* taskbar */
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:end;padding:10px max(16px,3vw) 0;background:linear-gradient(var(--bg1),transparent);overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font:500 17px "Pixelify Sans",monospace;color:var(--ink);text-decoration:none;background:linear-gradient(var(--win),var(--win2));border:3px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;padding:8px 16px 6px;min-height:44px;display:flex;align-items:center;gap:8px}
+nav a:hover,nav a:focus-visible{background:var(--chip);outline:none}
+nav a:focus-visible{box-shadow:inset 0 0 0 2px var(--pink)}
+nav .home{font-weight:700;color:var(--pink)}
+nav .sp{flex:1}
+nav .clock{flex:none;font:400 16px Silkscreen,monospace;padding:8px 6px;display:flex;align-items:center;gap:10px}
+.bat{display:inline-block;width:26px;height:13px;border:2px solid var(--line);position:relative;padding:2px}
+.bat::before{content:"";display:block;height:100%;width:70%;background:var(--pink)}
+.bat::after{content:"";position:absolute;right:-5px;top:2px;width:3px;height:5px;background:var(--line)}
+
+main{max-width:1240px;margin:0 auto;padding:18px max(16px,3vw) 40px}
+section{margin-top:clamp(36px,6vw,72px)}
+
+/* windows */
+.win{background:var(--win);border:3px solid var(--line);border-radius:12px;box-shadow:7px 7px 0 var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;background:linear-gradient(90deg,var(--t1),var(--t2));border-bottom:3px solid var(--line);color:#fff;font:500 18px "Pixelify Sans",monospace;text-shadow:1px 1px 0 var(--line)}
+.bar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar button{width:30px;height:26px;border:2px solid var(--line);border-radius:4px;background:var(--win);color:var(--ink);font:700 15px "Pixelify Sans",monospace;cursor:pointer;padding:0;line-height:1}
+.bar button:hover{background:var(--chip)}
+.bar button:focus-visible{outline:3px solid var(--star);outline-offset:1px}
+.body{padding:clamp(16px,2.4vw,26px)}
+.win.min .body{display:none}
+.win.gone{display:none}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:stretch}
+.hello .body{display:flex;flex-direction:column;gap:18px;justify-content:center;flex:1;background:radial-gradient(circle at 85% 15%,var(--chip),transparent 55%)}
+.hello small{font:500 20px "Pixelify Sans",monospace;color:var(--lav)}
+h1{font-size:clamp(40px,6.4vw,76px);color:var(--pink);text-shadow:3px 3px 0 var(--line);letter-spacing:.01em}
+.role{font:500 clamp(20px,2.3vw,26px)/1.25 "Pixelify Sans",monospace;margin:0}
+.lead{margin:0;max-width:60ch;color:var(--soft);font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:500 18px "Pixelify Sans",monospace;color:var(--ink);text-decoration:none;background:var(--chip);border:3px solid var(--line);border-radius:6px;padding:9px 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px;box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.btn.main{background:var(--pink);color:#fff;text-shadow:1px 1px 0 var(--line)}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.heart{width:16px;height:14px;flex:none}
+
+.buddy .body{flex:1;display:grid;place-items:center;position:relative;background:linear-gradient(180deg,light-dark(#fde7f2,#3a1740),light-dark(#e6defc,#241030));padding:20px}
+.buddy svg.bot{width:min(78%,330px);height:auto;image-rendering:pixelated;animation:bob 2.6s steps(4) infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bubble{position:absolute;top:16px;right:16px;background:var(--win);border:3px solid var(--line);border-radius:10px;padding:6px 12px;font:500 16px "Pixelify Sans",monospace;box-shadow:3px 3px 0 var(--line)}
+.bubble::after{content:"";position:absolute;left:18px;bottom:-11px;width:14px;height:14px;background:var(--win);border-right:3px solid var(--line);border-bottom:3px solid var(--line);transform:rotate(45deg)}
+
+.dl{grid-column:1/-1}
+.dl .body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.dl p{margin:0}
+.dl .px{color:var(--pink);font-size:19px}
+.prog{grid-column:1/-1;height:26px;border:3px solid var(--line);border-radius:4px;padding:3px;background:var(--win2)}
+.prog i{display:block;height:100%;width:var(--w,80%);background:repeating-linear-gradient(90deg,var(--pink) 0 12px,transparent 12px 16px);animation:load 3s steps(12) infinite alternate}
+@keyframes load{from{width:35%}to{width:92%}}
+
+/* sections */
+.head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.head h2{font-size:clamp(32px,4.4vw,48px);color:var(--ink);text-shadow:3px 3px 0 var(--win)}
+.star{width:34px;height:34px;flex:none}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,34px)}
+.note .menu{display:flex;gap:18px;padding:4px 14px;border-bottom:2px solid var(--line);font-size:14px;color:var(--soft);background:var(--win2);flex-wrap:wrap}
+.note .body p{margin:0 0 12px;max-width:66ch;font-size:17px}
+.note .body p:last-child{margin:0}
+.note b{color:var(--pink)}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:14px;align-items:center;padding:12px 14px;border:3px solid var(--line);border-radius:8px;background:var(--win2)}
+.fact .big{font:400 30px Silkscreen,monospace;color:var(--pink);flex:none;min-width:3.2ch;text-align:center}
+.fact p{margin:0;line-height:1.35}
+.fact small{color:var(--soft);font-size:14px}
+
+/* skills */
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(16px,2.4vw,26px)}
+.folder .body{display:flex;flex-direction:column;gap:14px}
+.ficon{display:flex;align-items:center;gap:12px}
+.ficon svg{width:56px;height:44px;flex:none}
+.ficon h3{font-size:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:15px;font-weight:600;background:var(--chip);border:2px solid var(--line);border-radius:6px;padding:3px 10px}
+.chips span.soon{border-style:dashed;background:transparent;color:var(--soft)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4vw,26px)}
+.proj .body{display:flex;flex-direction:column;gap:12px;flex:1}
+.proj h3{font-size:26px;color:var(--pink)}
+.proj p{margin:0}
+.proj ul{margin:0;padding-left:20px}
+.proj li{margin-bottom:4px}
+.proj li::marker{content:"♥  ";color:var(--pink)}
+.tag{align-self:flex-start;font:500 15px "Pixelify Sans",monospace;padding:2px 10px;border-radius:4px;border:2px solid var(--line);background:var(--win2)}
+
+/* lab */
+.lab .body{padding:0}
+.lab table{width:100%;border-collapse:collapse}
+.lab th,.lab td{padding:12px 16px;text-align:left;border-bottom:2px dashed color-mix(in srgb,var(--line) 40%,transparent);vertical-align:top}
+.lab th{font:500 16px "Pixelify Sans",monospace;background:var(--win2);color:var(--soft)}
+.lab tr:last-child td{border-bottom:0}
+.lab td b{font-family:"Pixelify Sans",monospace;font-weight:600;font-size:19px}
+.lab td small{display:block;color:var(--soft);font-size:14px}
+.st{font:500 15px "Pixelify Sans",monospace;white-space:nowrap;padding:2px 8px;border-radius:4px;border:2px solid var(--line)}
+.st.on{background:var(--pink);color:#fff}
+.st.next{background:transparent;color:var(--soft);border-style:dashed}
+.labnote{margin:10px 2px 0;font-size:14px;color:var(--soft)}
+
+/* timeline */
+.steps{display:grid;gap:16px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.step svg{width:52px;height:52px}
+.step h3{font-size:22px}
+.step p{margin:2px 0 0;color:var(--soft)}
+
+/* contact */
+.love{max-width:720px;margin:0 auto}
+.love .body{text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.love h2{font-size:clamp(32px,5vw,52px);color:var(--pink);text-shadow:3px 3px 0 var(--line)}
+.love p{margin:0;max-width:52ch}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;width:100%}
+.links>div{border:3px solid var(--line);border-radius:8px;padding:10px;background:var(--win2);text-align:left}
+.links .px{font-size:17px;color:var(--pink)}
+.links a,.links code{font-size:15px;overflow-wrap:anywhere}
+.copy{font:500 15px "Pixelify Sans",monospace;border:2px solid var(--line);border-radius:4px;background:var(--win);color:var(--ink);padding:4px 10px;margin-top:6px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--star)}
+.mark{font-size:14px;color:var(--soft)}
+
+footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px max(16px,3vw);border-top:3px solid var(--line);background:linear-gradient(90deg,var(--t1),var(--t2));color:#fff;font:500 16px "Pixelify Sans",monospace;text-shadow:1px 1px 0 var(--line)}
+.tray{display:flex;gap:8px;flex-wrap:wrap}
+.tray button{font:500 15px "Pixelify Sans",monospace;border:2px solid var(--line);border-radius:4px;background:var(--win);color:var(--ink);padding:4px 10px;min-height:34px;cursor:pointer}
+
+.deco{position:absolute;pointer-events:none;width:38px;height:38px}
+
+@media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}.buddy .body{min-height:300px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px dashed color-mix(in srgb,var(--line) 40%,transparent)}.stack td{display:flow-root;border:0!important;padding:3px 16px;padding-inline-start:calc(16px + 6.5em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font:500 14px "Pixelify Sans",monospace;color:var(--soft)}.dl .body{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="heart" viewBox="0 0 7 6" shape-rendering="crispEdges"><path fill="currentColor" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></symbol>
+    <symbol id="star" viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="#f7d65c" stroke="#4a3470" stroke-width=".6" d="M5 0h1v3h1v1h3v1H9v1H8v1h1v3H8V9H7V8H4v1H3v1H2V7h1V6H2V5H1V4h3V3h1z"/></symbol>
+    <symbol id="folder" viewBox="0 0 28 22" shape-rendering="crispEdges">
+      <path fill="#d9559b" stroke="#4a3470" stroke-width="1.4" d="M1 3h9l2 2h15v16H1z"/>
+      <path fill="#f6a3cb" stroke="#4a3470" stroke-width="1.4" d="M3 8h24l-2 13H1z"/>
+      <path fill="#fff" opacity=".55" d="M4 10h20v1H4z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Sections">
+  <a class="home" href="#top"><svg class="heart" style="color:var(--pink)"><use href="#heart"/></svg>beste.exe</a>
+  <a href="#about">about</a>
+  <a href="#skills">skills</a>
+  <a href="#projects">projects</a>
+  <a href="#lab">ai lab</a>
+  <a href="#path">path</a>
+  <a href="#contact">contact</a>
+  <span class="sp"></span>
+  <span class="clock"><span class="bat" aria-hidden="true"></span><span id="clock">--:--</span></span>
+</nav>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="win hello" id="w-hello">
+      <div class="bar"><span>welcome.exe</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+      <div class="body">
+        <small>✦ hello and welcome ✦</small>
+        <h1>Beste Küçük</h1>
+        <p class="role">Backend software engineer · .NET &amp; Java · building with LLMs</p>
+        <p class="lead">I build the quiet parts that keep products running: microservices, message queues, databases and the dashboards that watch them. Now in my M.Sc. in Software Engineering and building AI-powered backends.</p>
+        <div class="btns">
+          <a class="btn main" href="#projects"><svg class="heart"><use href="#heart"/></svg>See my work</a>
+          <a class="btn" href="#contact">Say hi</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="win buddy" id="w-buddy">
+      <div class="bar"><span>buddy.png</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+      <div class="body">
+        <div class="bubble" id="bubble">beep boop ♥</div>
+        <svg class="bot" id="bot" viewBox="0 0 16 24" shape-rendering="crispEdges" role="img" aria-label="Pink pixel robot with a heart on its chest"></svg>
+      </div>
+    </div>
+
+    <div class="win dl" id="w-dl">
+      <div class="bar"><span>career v2.0</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+      <div class="body">
+        <p class="px">Downloading next role…</p>
+        <p>Open to <b>backend (.NET / Java)</b> and <b>AI engineer</b> roles · remote &amp; international</p>
+        <div class="prog" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="head"><svg class="star"><use href="#star"/></svg><h2>About me</h2></div>
+    <div class="two">
+      <div class="win note" id="w-note">
+        <div class="bar"><span>♥ about.txt - Notepad</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+        <div class="menu"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div>
+        <div class="body">
+          <p>Hi! I'm a backend engineer with about <b>two years</b> of professional experience building <b>C# / ASP.NET Core microservices</b> for a hospital IoT asset-tracking platform.</p>
+          <p>My daily tools were RabbitMQ, PostgreSQL, Docker, Azure DevOps, Argo CD and Prometheus / Grafana. I like clean architecture, readable code and systems that tell you when something is wrong.</p>
+          <p>I'm finishing my <b>M.Sc. in Software Engineering</b>, and I co-wrote an <b>IEEE paper</b> on deep-learning traffic forecasting. Right now I'm turning that ML background into LLM apps: RAG, agents and AI backends.</p>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><span class="big">~2</span><p>years backend<br><small>ASP.NET Core microservices</small></p></div>
+        <div class="fact"><span class="big">1</span><p>IEEE publication<br><small>deep learning + genetic algorithms</small></p></div>
+        <div class="fact"><span class="big">5</span><p>AI projects on the roadmap<br><small>CV analyzer → production AI backend</small></p></div>
+        <div class="fact"><span class="big">2</span><p>languages<br><small>Turkish native · English professional</small></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="head"><svg class="star"><use href="#star"/></svg><h2>Skills</h2></div>
+    <div class="folders" id="folders"></div>
+  </section>
+
+  <section id="projects">
+    <div class="head"><svg class="star"><use href="#star"/></svg><h2>Projects</h2></div>
+    <div class="proj">
+      <div class="win" id="w-p1">
+        <div class="bar"><span>hospital-tracking/</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+        <div class="body">
+          <span class="tag">work · Borda</span>
+          <h3>Hospital asset tracking platform</h3>
+          <p>Backend services for a location-based IoT platform that tracks medical equipment inside hospitals.</p>
+          <ul>
+            <li>Built and maintained ASP.NET Core microservices and REST APIs</li>
+            <li>Event-driven communication between services with RabbitMQ</li>
+            <li>PostgreSQL data for assets and locations</li>
+            <li>Docker images, Azure DevOps pipelines, Argo CD deploys</li>
+            <li>Prometheus metrics and Grafana dashboards</li>
+          </ul>
+          <div class="chips"><span>C#</span><span>ASP.NET Core</span><span>RabbitMQ</span><span>PostgreSQL</span><span>Docker</span></div>
+        </div>
+      </div>
+      <div class="win" id="w-p2">
+        <div class="bar"><span>paper.pdf</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+        <div class="body">
+          <span class="tag">research · IEEE</span>
+          <h3>Traffic forecasting with deep learning</h3>
+          <p>Published paper combining deep-learning time-series models with genetic algorithms to forecast traffic.</p>
+          <ul>
+            <li>Time-series forecasting with neural networks</li>
+            <li>Genetic algorithms for model / parameter optimization</li>
+            <li>Experiments, evaluation and academic writing</li>
+          </ul>
+          <div class="chips"><span>Python</span><span>Deep learning</span><span>Genetic algorithms</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="head"><svg class="star"><use href="#star"/></svg><h2>AI lab</h2></div>
+    <div class="win lab" id="w-lab">
+      <div class="bar"><span>ai-lab — build log</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+      <div class="body">
+        <table class="stack">
+          <thead><tr><th>Project</th><th>Stack</th><th>When</th><th>Status</th></tr></thead>
+          <tbody id="labrows"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="labnote">Each project ships with tests, a README and a public GitHub repo.</p>
+  </section>
+
+  <section id="path">
+    <div class="head"><svg class="star"><use href="#star"/></svg><h2>Path so far</h2></div>
+    <div class="two">
+      <div class="win" id="w-path">
+        <div class="bar"><span>timeline.log</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+        <div class="body steps" id="steps"></div>
+      </div>
+      <div class="win" id="w-mood">
+        <div class="bar"><span>mood.mp3</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+        <div class="body" style="padding:0;flex:1;display:flex;flex-direction:column">
+          <svg viewBox="0 0 320 170" preserveAspectRatio="xMaxYMid slice" style="width:100%;flex:1;min-height:170px;display:block" aria-label="Pixel sky with clouds and a moon" role="img">
+            <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a6cf"/><stop offset="1" stop-color="#a9b4f3"/></linearGradient></defs>
+            <rect width="320" height="170" fill="url(#sky)"/>
+            <path d="M250 22a24 24 0 1 0 22 34a20 20 0 1 1 -22 -34z" fill="#f7d65c" stroke="#4a3470" stroke-width="3"/>
+            <g fill="#fff" stroke="#4a3470" stroke-width="3">
+              <path d="M20 130q0-22 22-20q6-20 28-12q18-4 22 14q18 0 18 18z"/>
+              <path d="M170 148q0-18 18-17q6-16 24-10q16-2 18 12q16 0 16 15z"/>
+              <path d="M110 80q0-12 12-12q5-12 18-6q12-2 13 9q11 0 11 9z" fill="#fde3f0"/>
+            </g>
+            <g fill="#fff"><rect x="60" y="30" width="4" height="4"/><rect x="140" y="22" width="4" height="4"/><rect x="200" y="58" width="4" height="4"/><rect x="30" y="64" width="4" height="4"/></g>
+          </svg>
+          <div style="display:flex;justify-content:center;gap:18px;padding:10px;border-top:3px solid var(--line);font:600 20px 'Pixelify Sans',monospace">
+            <span>|◁</span><span>▷</span><span>▷|</span>
+          </div>
+          <p class="px" style="text-align:center;margin:0 0 12px;font-size:16px;color:var(--soft)">now playing: shipping clean code</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="win love" id="w-love">
+      <div class="bar"><span>♥ ♥ ♥ message</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+      <div class="body">
+        <h2>Let's build something</h2>
+        <p>Hiring for a backend or AI engineering role, or want to talk about microservices and LLMs? Find me on LinkedIn.</p>
+        <div class="links" id="links"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>♥ made with pixels &amp; patience · Beste Küçük</span>
+  <span class="tray" id="tray" aria-label="Closed windows"></span>
+</footer>
+
+<script>
+{
+  // robot sprite
+  const map=[
+"......PPPP......",".......DD.......",".......DD.......","..PPPPPPPPPPPP..",
+".PLLLLLLLLLLLLP.",".PLDDDDDDDDDDLP.",".PLDDWDDDDWDDLP.",".PLDWDWDDWDWDLP.",
+".PLDDDDHHDDDDLP.",".PLLLLLLLLLLLLP.","..PPPPPPPPPPPP..","......MMMM......",
+"PP.PPPPPPPPPP.PP","PLDPLLLLLLLLPDLP","PLDPLHHLHHLLPDLP","PLDPLHHHHHLLPDLP",
+"PLDPLLHHHLLLPDLP","PL.PLLLHLLLLP.LP","MM.PPPPPPPPPP.MM",".....MM..MM.....",
+".....DD..DD.....","...PPPP..PPPP...","...PLLP..PLLP...","..PPPPP..PPPPP.."];
+  const col={P:"#d9559b",L:"#fbd3e7",D:"#5e2470",M:"#a35bb5",W:"#fbd3e7",H:"#ef6fae"};
+  const bot=document.getElementById('bot');
+  bot.innerHTML=map.map((r,y)=>[...r].map((c,x)=>col[c]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${col[c]}"/>`:'').join('')).join('');
+  const lines=["beep boop ♥","hire me?","docker up!","0 bugs today","hi there!"];
+  let li=0;
+  bot.addEventListener('click',()=>{li=(li+1)%lines.length;document.getElementById('bubble').textContent=lines[li]});
+  bot.style.cursor='pointer';
+
+  // skills
+  const skills=[
+    ["Backend",["C#","ASP.NET Core","Entity Framework Core","Java","REST APIs","Microservices","RabbitMQ"]],
+    ["Data",["PostgreSQL","MSSQL","MongoDB","Redis"]],
+    ["DevOps",["Docker","Azure DevOps","Argo CD","Prometheus","Grafana","Git"]],
+    ["AI / LLM",["Python","Deep learning",["Claude API"],["RAG"],["pgvector"],["Agents & MCP"]]],
+    ["Practices",["Clean Architecture","SOLID","Design patterns","Unit testing (xUnit)"]],
+    ["Frontend",["Angular","React"]]
+  ];
+  document.getElementById('folders').innerHTML=skills.map(([n,list],i)=>`
+    <div class="win folder" id="w-s${i}">
+      <div class="bar"><span>C:\\skills\\${n.toLowerCase().replace(/[^a-z]/g,'')}</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+      <div class="body">
+        <div class="ficon"><svg viewBox="0 0 28 22"><use href="#folder"/></svg><h3>${n}</h3></div>
+        <div class="chips">${list.map(s=>Array.isArray(s)?`<span class="soon" title="learning now">${s[0]}</span>`:`<span>${s}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+
+  // ai lab
+  const lab=[
+    ["AI-powered CV analyzer","Compares a CV with a job post: match score, missing skills, suggestions","Python · FastAPI · Claude API","Dec 2026","on"],
+    ["Document intelligence assistant","Upload PDFs, ask questions about them","pgvector · chunking · Docker","Dec – Jan","next"],
+    ["Tech docs RAG assistant","Hybrid search, reranking, citations, eval set","RAG · evals","Jan 2027","next"],
+    ["AI job search agent","Agent with tools and an MCP server","LangGraph · MCP","Jan 2027","next"],
+    ["Production-ready AI backend","Auth, caching, monitoring, CI/CD, deploy","ASP.NET Core · Redis · Grafana","Feb 2027","next"]
+  ];
+  document.getElementById('labrows').innerHTML=lab.map(([t,d,s,w,st])=>`<tr><td><b>${t}</b><small>${d}</small></td><td>${s}</td><td>${w}</td><td><span class="st ${st}">${st==='on'?'building ♥':'planned'}</span></td></tr>`).join('');
+
+  // path
+  const steps=[
+    ["B.Sc. Software Engineering","Where it all started: algorithms, OOP and my first APIs."],
+    ["Backend Software Engineer · Borda","~2 years of .NET microservices for hospital IoT asset tracking."],
+    ["IEEE publication","Deep-learning traffic forecasting with genetic algorithms."],
+    ["M.Sc. Software Engineering","In progress, final courses this semester."],
+    ["Next: backend + AI engineer","Open to remote and international teams."]
+  ];
+  document.getElementById('steps').innerHTML=steps.map(([t,d],i)=>`<div class="step"><svg viewBox="0 0 28 22"><use href="#${i===steps.length-1?'star':'folder'}"/></svg><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+  // contact
+  const links=[["GitHub","github.com/bestekucuk",1],["LinkedIn","www.linkedin.com/in/bestekucuk",1]];
+  document.getElementById('links').innerHTML=links.map(([n,v,live])=>`<div><div class="px">${n}</div>${live?`<a href="https://${v}">${v}</a>`:`<code>${v}</code>`}<br><button class="copy" data-v="${v}">copy</button></div>`).join('');
+  document.getElementById('links').addEventListener('click',async e=>{
+    const b=e.target.closest('.copy');if(!b)return;
+    try{await navigator.clipboard.writeText(b.dataset.v);b.textContent='copied ♥'}catch(_){b.textContent='select & copy'}
+    setTimeout(()=>b.textContent='copy',1500);
+  });
+
+  // window buttons
+  const tray=document.getElementById('tray');
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.bar button');if(!b)return;
+    const w=b.closest('.win');
+    if(b.dataset.a==='min'){w.classList.toggle('min');b.setAttribute('aria-label',w.classList.contains('min')?'Restore':'Minimize');return}
+    w.classList.add('gone');
+    const r=document.createElement('button');
+    r.textContent=w.querySelector('.bar span').textContent;
+    r.addEventListener('click',()=>{w.classList.remove('gone');r.remove()});
+    tray.appendChild(r);
+  });
+
+  // clock
+  const ck=document.getElementById('clock');
+  const tick=()=>{const d=new Date();ck.textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};
+  tick();setInterval(tick,20000);
+}
+</script>
+</body>
+</html>
