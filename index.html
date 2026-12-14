@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beste Küçük portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a backend software engineer, styled as a pastel pink and lavender pixel-art retro desktop with windows that minimize and close, folders and a pixel robot mascot. Visitors read about skills, work projects, a publication, AI projects in progress and contact links. Kawaii Y2K computer aesthetic, like an old operating system desktop.">
+<meta name="claude:search" content="A personal portfolio website for a backend software engineer, styled as a pastel pink and lavender pixel-art retro desktop with windows that minimize and close, folders and a pixel robot mascot. Visitors read about skills, an open-source microservices project, work projects, a publication, AI projects in progress and contact links. Kawaii Y2K computer aesthetic, like an old operating system desktop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Nunito:wght@400;600;800&family=Silkscreen&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@ section{margin-top:clamp(36px,6vw,72px)}
 .bar button:hover{background:var(--chip)}
 .bar button:focus-visible{outline:3px solid var(--star);outline-offset:1px}
 .body{padding:clamp(16px,2.4vw,26px)}
-.win.min .body{display:none}
+.win.min .body{display:none!important}
 .win.gone{display:none}
 
 /* hero */
@@ -120,6 +120,17 @@ h1{font-size:clamp(40px,6.4vw,76px);color:var(--pink);text-shadow:3px 3px 0 var(
 .proj li::marker{content:"♥  ";color:var(--pink)}
 .tag{align-self:flex-start;font:500 15px "Pixelify Sans",monospace;padding:2px 10px;border-radius:4px;border:2px solid var(--line);background:var(--win2)}
 
+.proj .wide{grid-column:1/-1}
+.wide .body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center}
+.txt{display:flex;flex-direction:column;gap:12px}
+.txt .btn{align-self:flex-start}
+.flow{list-style:none;margin:0;padding:0!important;display:grid;gap:26px}
+.flow li{position:relative;margin:0;padding:9px 14px;border:3px solid var(--line);border-radius:8px;background:var(--chip);text-align:center}
+.proj .flow li::marker{content:""}
+.flow b{display:block;font:500 18px "Pixelify Sans",monospace}
+.flow small{font-size:14px;color:var(--soft)}
+.flow li+li::before{content:"";position:absolute;left:50%;top:-23px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--pink);border-bottom:0}
+
 /* lab */
 .lab .body{padding:0}
 .lab table{width:100%;border-collapse:collapse}
@@ -160,6 +171,7 @@ footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:s
 .deco{position:absolute;pointer-events:none;width:38px;height:38px}
 
 @media(max-width:820px){.hero,.two{grid-template-columns:minmax(0,1fr)}.buddy .body{min-height:300px}}
+@media(max-width:700px){.proj .wide .body{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px dashed color-mix(in srgb,var(--line) 40%,transparent)}.stack td{display:flow-root;border:0!important;padding:3px 16px;padding-inline-start:calc(16px + 6.5em);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font:500 14px "Pixelify Sans",monospace;color:var(--soft)}.dl .body{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
 </style>
@@ -255,6 +267,32 @@ footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:s
   <section id="projects">
     <div class="head"><svg class="star"><use href="#star"/></svg><h2>Projects</h2></div>
     <div class="proj">
+      <div class="win wide" id="w-p0">
+        <div class="bar"><span>commerceflow/</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
+        <div class="body">
+          <div class="txt">
+            <span class="tag">open source · in progress</span>
+            <h3>CommerceFlow</h3>
+            <p>Event-driven e-commerce platform in one monorepo: 8 backend services in Kotlin and Go, each with its own PostgreSQL database and CI pipeline.</p>
+            <ul>
+              <li>First flow works end to end: create a product and inventory opens its stock records</li>
+              <li>Transactional outbox with Debezium, idempotent consumers and a dead-letter topic</li>
+              <li>Avro and OpenAPI contracts are the only thing services share</li>
+              <li>Local stack in Docker with Prometheus, Grafana, Loki and Tempo</li>
+              <li>Next: order, payment and shipping saga, then Kubernetes</li>
+            </ul>
+            <div class="chips"><span>Kotlin</span><span>Go</span><span>Kafka</span><span>Debezium</span><span>PostgreSQL</span><span>Docker</span><span>Claude Code</span></div>
+            <a class="btn main" href="https://github.com/bestekucuk/CommerceFlow"><svg class="heart"><use href="#heart"/></svg>View on GitHub</a>
+          </div>
+          <ol class="flow" aria-label="How a new product reaches inventory">
+            <li><b>Product service</b><small>saves product + event together</small></li>
+            <li><b>Outbox table</b><small>PostgreSQL</small></li>
+            <li><b>Debezium</b><small>picks up the new event</small></li>
+            <li><b>Kafka</b><small>ProductCreated</small></li>
+            <li><b>Inventory service</b><small>creates stock, skips duplicates</small></li>
+          </ol>
+        </div>
+      </div>
       <div class="win" id="w-p1">
         <div class="bar"><span>hospital-tracking/</span><button aria-label="Minimize" data-a="min">_</button><button aria-label="Close" data-a="close">x</button></div>
         <div class="body">
