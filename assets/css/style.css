@@ -114,8 +114,6 @@ h1 { margin: 14px 0 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; colo
   transform: rotate(45deg);
 }
 
-.actions { display: flex; justify-content: center; gap: 12px; margin: 4px 0 26px; font-size: clamp(14px, 3vw, 19px); }
-#play { background: var(--yellow); }
 #menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 #menu button { background: var(--mint); }
 #menu .chosen { background: var(--yellow); }
@@ -310,7 +308,6 @@ dialog button { padding: 6px 12px; }
   main { padding-block: 2vh; }
   #pet { margin: 6px auto; }
   #bot { width: 96px; }
-  .actions { margin-bottom: 16px; }
   #help { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {

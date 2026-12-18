@@ -1,6 +1,5 @@
 import {setupBusStudy} from './bus-study.js'
 import {$, el, openWindow} from './dom.js'
-import {setupGame} from './game.js'
 import {drawRobot, drawTitle} from './pixels.js'
 import {showProjects} from './projects.js'
 
@@ -37,7 +36,6 @@ function setupMenu() {
   }
 
   select(selected)
-  $('#viewProjects').onclick = () => open(TABS.findIndex(tab => tab.id === 'projects'))
   addEventListener('keydown', event => {
     if ($('dialog[open]')) return
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -97,5 +95,4 @@ setupMenu()
 setupRobot(robot)
 setupNotepad()
 setupBusStudy()
-setupGame(robot)
 showProjects()
