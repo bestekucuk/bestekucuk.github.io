@@ -89,8 +89,8 @@ function openProject(project) {
 
 const projectCard = project =>
   el('button', {type: 'button', className: 'card', onclick: () => openProject(project)},
-    el('small', {}, project.category),
-    el('strong', {}, project.name + ' ↗'),
+    el('strong', {}, project.name),
+    el('small', {}, project.category.replace(' / ', ' · ')),
     el('span', {}, project.teaser),
   )
 

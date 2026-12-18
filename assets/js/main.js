@@ -5,7 +5,7 @@ import {showProjects} from './projects.js'
 
 const TABS = [
   {id: 'about', label: 'About Me', caption: 'about.txt - Notepad'},
-  {id: 'projects', label: 'Projects', caption: '♥ Projects.exe'},
+  {id: 'projects', label: 'Projects', caption: 'Projects'},
   {id: 'ai-lab', label: 'AI Lab', caption: 'ai-lab — build log'},
   {id: 'contact', label: 'Contact', caption: '♥ Contact.exe'},
 ]
