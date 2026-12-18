@@ -104,7 +104,7 @@ function labRow(row) {
     ),
     el('td', {}, row.stack.join(' · ')),
     el('td', {}, row.date),
-    el('td', {}, el('span', {className: highlight ? 'badge live' : 'badge'}, row.status + (highlight ? ' ♥' : ''))),
+    el('td', {}, el('span', {className: highlight ? 'badge live' : 'badge'}, row.status.replace(/^./, letter => letter.toUpperCase()))),
   )
 }
 
