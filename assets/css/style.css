@@ -41,8 +41,7 @@ button:active { transform: translateY(3px); }
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url('/assets/img/meadow.png') 50% 100% / cover;
-  image-rendering: pixelated;
+  background: url('/assets/img/meadow.webp') 50% 100% / cover;
 }
 main {
   display: flex;
