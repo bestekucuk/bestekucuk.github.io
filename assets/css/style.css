@@ -73,8 +73,11 @@ main {
 .profiles span { font-size: 18px; }
 .profiles svg { width: 22px; height: 22px; }
 
-h1 { margin: 10px auto; }
-#title { display: block; width: min(78vw, 760px); margin: auto; filter: drop-shadow(0 0 15px #ff94cb55); }
+#title { display: block; width: min(78vw, 760px, 80vh); margin: 10px auto; filter: drop-shadow(0 0 15px #ff94cb55); }
+h1 { margin: 14px 0 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; text-shadow: 2px 3px #742e62; }
+.role { display: inline-block; margin: 8px 0 0; padding: 4px 12px; background: #352149e6; border: 2px solid #ff94bf; font: bold clamp(13px, 2vw, 17px)/1.5 var(--mono); }
+.role span { display: inline-block; color: #ffd4e8; }
+.role span::before { content: '· '; }
 
 #pet { position: relative; display: block; margin: 12px auto; padding: 0; background: none; border: none; box-shadow: none; }
 #bot { width: clamp(108px, 20vh, 195px); filter: drop-shadow(0 8px 0 #64376255); animation: bob 2s steps(5) infinite alternate; }
@@ -293,11 +296,18 @@ dialog button { padding: 6px 12px; }
 }
 @media (max-width: 620px) {
   main { padding-bottom: 6vh; }
-  #title { width: 92vw; }
+  #title { width: min(92vw, 80vh); }
   #count { font-size: 10px; }
   #menu { gap: 9px; }
   #menu button { padding: 10px; font-size: 13px; }
   #help { display: none; }
+}
+@media (max-height: 720px) {
+  main { padding-block: 2vh; }
+  #pet { margin: 6px auto; }
+  #bot { width: 96px; }
+  .actions { margin-bottom: 16px; }
+  #help { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #bot { animation: none; }

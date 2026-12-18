@@ -37,7 +37,7 @@ function setupMenu() {
   }
 
   select(selected)
-  $('#start').onclick = () => open(selected)
+  $('#viewProjects').onclick = () => open(TABS.findIndex(tab => tab.id === 'projects'))
   addEventListener('keydown', event => {
     if ($('dialog[open]')) return
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
