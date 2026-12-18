@@ -1,7 +1,7 @@
 import {setupBusStudy} from './bus-study.js'
 import {$, el, openWindow} from './dom.js'
 import {setupGame} from './game.js'
-import {drawLandscape, drawRobot, drawTitle} from './pixels.js'
+import {drawRobot, drawTitle} from './pixels.js'
 import {showProjects} from './projects.js'
 
 const TABS = [
@@ -89,9 +89,6 @@ function setupNotepad() {
 }
 
 const robot = $('#bot')
-const landscape = () => drawLandscape($('#sky'))
-landscape()
-addEventListener('resize', landscape)
 drawTitle($('#title'))
 drawRobot(robot)
 
