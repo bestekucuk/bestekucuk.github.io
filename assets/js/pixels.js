@@ -1,4 +1,4 @@
-// Everything drawn on canvas: the title and the robot.
+// Everything drawn on canvas: the title, the robot and the sunset background.
 
 export function context(canvas, width, height) {
   canvas.width = width
@@ -26,7 +26,7 @@ const FONT = {
   '*': [0, 17, 10, 4, 10, 17, 0],
 }
 const HEART = [54, 127, 127, 62, 28, 8]
-const TITLE_ROWS = ['#ffffff', '#fff3f7', '#ffe3ee', '#ffcfe1', '#ffb5d0', '#ff9bc0', '#f984b0']
+const TITLE_ROWS = ['#fff6e8', '#ffe2ed', '#ffd4e8', '#ffbbdb', '#ffabcf', '#ff94bf', '#fa86b5']
 
 function eachBit(rows, width, paint) {
   rows.forEach((row, y) => {
@@ -35,18 +35,13 @@ function eachBit(rows, width, paint) {
 }
 
 export function drawTitle(canvas) {
-  const g = context(canvas, 258, 68)
+  const g = context(canvas, 258, 66)
   ;[...'* HELLO AND *'].forEach((letter, i) => {
-    if (FONT[letter]) eachBit(FONT[letter], 5, (x, y) => rect(g, 52 + i * 12 + x * 2, 1 + y * 2, 2, 2, '#7a2f5c'))
-  })
-  // A dark outline keeps the letters readable on the pink clouds.
-  ;[...'WELCOME'].forEach((letter, i) => {
-    const rows = letter === 'O' ? [14, 31, 31, 31, 31, 31, 14] : FONT[letter]
-    eachBit(rows, 5, (x, y) => rect(g, 3 + i * 36 + x * 6, 23 + y * 5, 9, 15, '#4a2545'))
+    if (FONT[letter]) eachBit(FONT[letter], 5, (x, y) => rect(g, 52 + i * 12 + x * 2, 1 + y * 2, 2, 2, '#ffc3e4'))
   })
   // Stack 8 layers from back to front to give WELCOME its depth.
   for (let depth = 7; depth >= 0; depth--) {
-    const color = y => (depth > 5 ? '#4a2545' : depth ? '#b33f78' : TITLE_ROWS[y])
+    const color = y => (depth > 5 ? '#642954' : depth ? '#bd5084' : TITLE_ROWS[y])
     ;[...'WELCOME'].forEach((letter, i) => {
       const paint = (x, y) => rect(g, 4 + i * 36 + x * 6, 24 + y * 5 + depth, 7, 6, color(y))
       if (letter !== 'O') return eachBit(FONT[letter], 5, paint)
@@ -54,7 +49,7 @@ export function drawTitle(canvas) {
       for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if ((x > 0 && x < 4) || (y > 0 && y < 6)) paint(x, y)
     })
   }
-  eachBit(HEART, 7, (x, y) => rect(g, 153 + x * 3, 33 + y * 3, 3, 3, '#4f9463'))
+  eachBit(HEART, 7, (x, y) => rect(g, 153 + x * 3, 33 + y * 3, 3, 3, '#762450'))
 }
 
 export function drawRobot(canvas) {
@@ -99,4 +94,61 @@ export function drawRobot(canvas) {
   box(16, 25, 1, 1, rose)
   box(14, 26, 3, 1, rose)
   box(15, 27, 1, 1, rose)
+}
+
+export function drawLandscape(canvas) {
+  const height = 320
+  const horizon = 238
+  const width = Math.max(180, Math.round((height * innerWidth) / innerHeight))
+  const g = context(canvas, width, height)
+
+  const sky = g.createLinearGradient(0, 0, 0, height)
+  const stops = [[0, '#211333'], [0.32, '#482459'], [0.5, '#965492'], [0.64, '#fc95b4'], [0.72, '#ffccaa'], [0.74, '#533464'], [1, '#241439']]
+  for (const [at, color] of stops) sky.addColorStop(at, color)
+  g.fillStyle = sky
+  g.fillRect(0, 0, width, height)
+
+  // Seeded, so the sky looks the same on every visit.
+  let seed = 12
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+
+  for (let i = 0; i < width * 0.55; i++) {
+    const x = random() * width
+    const y = random() * 194
+    rect(g, x, y, 1, 1, '#ffe2f5aa')
+    if (i % 13 === 0) {
+      rect(g, x - 1, y, 3, 1, '#fff4cd')
+      rect(g, x, y - 2, 1, 5, '#fff4cd')
+    }
+  }
+  // Clouds
+  for (let i = 0; i < 45; i++) {
+    const x = random() * width
+    const y = 135 + random() * 78
+    for (let j = 0; j < 8; j++) rect(g, x + random() * 40, y - random() * 6, Math.floor(8 + random() * 23), 2, '#ffd8df44')
+  }
+  // Three ridges, with trees on the closest one
+  ;['#a45f99', '#6d407e', '#462957'].forEach((color, ridge) => {
+    for (let x = 0; x < width; x += 2) {
+      const waves = Math.sin(x * 0.034 + ridge) * 7 + Math.cos(x * 0.073) * 3
+      const valley = 36 * Math.pow(Math.abs((2 * x) / width - 1), 2)
+      const y = 204 + ridge * 10 + waves - valley + random() * 2
+      rect(g, x, y, 2, 240 - y, color)
+      if (ridge === 2 && random() < 0.32) {
+        const tree = 4 + random() * 18
+        for (let j = 0; j < tree; j++) rect(g, x - Math.floor(j / 5), y - tree + j, 1 + 2 * Math.floor(j / 5), 2, color)
+      }
+    }
+  })
+  // Grid floor
+  rect(g, 0, horizon, width, height - horizon, '#271637')
+  g.strokeStyle = '#aa548d99'
+  g.lineWidth = 0.55
+  for (let i = -50; i <= 50; i++) {
+    g.beginPath()
+    g.moveTo(width / 2 + i * 9, horizon)
+    g.lineTo(width / 2 + i * 54, height)
+    g.stroke()
+  }
+  for (let i = 0; i < 12; i++) rect(g, 0, horizon + i * i, width, 1, '#ac51966b')
 }
