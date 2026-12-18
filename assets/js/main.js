@@ -4,10 +4,10 @@ import {drawLandscape, drawRobot, drawTitle} from './pixels.js'
 import {showProjects} from './projects.js'
 
 const TABS = [
-  {id: 'about', label: 'About Me', caption: 'about.txt - Notepad'},
-  {id: 'projects', label: 'Projects', caption: 'Projects'},
-  {id: 'ai-lab', label: 'AI Lab', caption: 'AI Lab'},
-  {id: 'contact', label: 'Contact', caption: '♥ Contact.exe'},
+  {id: 'about', label: 'About Me'},
+  {id: 'projects', label: 'Projects'},
+  {id: 'ai-lab', label: 'AI Lab'},
+  {id: 'contact', label: 'Contact'},
 ]
 const GREETINGS = ['Hi! ♥', 'Bip bop!', '♥ ♥ ♥', 'Zero bugs today!', 'You found me!', 'Sending you a byte of love ♥', 'Beep! Need a hug?']
 
@@ -29,7 +29,7 @@ function setupMenu() {
     visited.add(i)
     buttons[i].classList.add('seen')
     $('#count').textContent = `EXPLORED ${visited.size} / ${TABS.length}`
-    $('#caption').textContent = TABS[i].caption
+    $('#caption').textContent = TABS[i].label
     panel.dataset.tab = TABS[i].id
     for (const section of panel.querySelectorAll('section')) section.hidden = section.id !== TABS[i].id
     openWindow(panel)

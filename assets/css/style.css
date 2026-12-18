@@ -7,7 +7,6 @@
   --rose: #b82c70;
   --yellow: #fff2ae;
   --lavender: #e7dafa;
-  --titlebar: linear-gradient(105deg, #a8a9ed, #f3a6d2);
   --mono: monospace;
   --sans: system-ui;
 }
@@ -117,7 +116,7 @@ h1 { margin: 14px 0 0; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; text
 #menu .seen::after { content: ' ✓'; }
 #help { margin: 22px 0 0; font: bold 12px var(--mono); text-shadow: 2px 2px #331834; }
 
-/* Windows */
+/* Windows: quieter than the start screen, so the content stands out */
 dialog {
   width: min(760px, 94vw);
   max-height: 88svh;
@@ -125,7 +124,7 @@ dialog {
   overflow: auto;
   color: var(--ink);
   background: white;
-  border: 3px solid var(--line);
+  border: 2px solid var(--line);
   border-radius: 12px;
   box-shadow: 8px 9px #27153999;
   line-height: 1.6;
@@ -140,28 +139,23 @@ dialog button { padding: 6px 12px; }
   justify-content: space-between;
   align-items: center;
   padding: 6px 12px;
-  background: var(--titlebar);
-  border-bottom: 3px solid var(--line);
+  background: #f3effa;
+  border-bottom: 1px solid var(--hairline);
 }
 .titlebar button { padding: 0 9px; background: white; border: 2px solid; border-radius: 4px; box-shadow: none; }
-#caption::before { content: '▤ '; }
 
-/* About: a text editor */
-#panel[data-tab='about'] { --titlebar: linear-gradient(90deg, #ff95ac, #ffc9df); width: min(640px, 94vw); }
-.tools, .statusbar { padding: 4px 8px; background: #ffefed; border: solid #bd97a9; border-width: 0 0 1px; }
-.tools button { padding: 6px 9px; background: none; border: none; box-shadow: none; }
-.tools button:is(:hover, :focus-visible) { background: #ffcfdf; transform: none; }
-.statusbar { border-width: 1px 0 0; font-size: 12px; text-align: right; }
-#paper { padding: 5%; color: #392238; font: 16px/1.55 var(--mono); }
+/* About */
+#panel[data-tab='about'] { width: min(680px, 94vw); }
+.tools { display: flex; gap: 4px; padding: 6px 24px; border-bottom: 1px solid var(--hairline); }
+.tools button { padding: 5px 8px; color: var(--quiet); background: none; border: 0; border-radius: 4px; box-shadow: none; font: 13px var(--sans); }
+.tools button:is(:hover, :focus-visible) { color: var(--ink); background: #f3effa; transform: none; }
+#paper { padding: 24px 32px 28px; font: 16px/1.65 var(--sans); }
 #paper.big { font-size: 20px; }
-#paper p { font: inherit; }
-#paper h2 { font-size: 1.18em; }
-#paper b { color: #923961; }
+#paper p { margin: 14px 0; font: inherit; }
+#paper h2 { margin: 0 0 14px; font-size: 1.5em; }
+#paper b { font-weight: 600; }
 
-/* Projects and AI Lab: quieter than the rest of the site, so the work stands out */
-#panel:is([data-tab='projects'], [data-tab='ai-lab']), #project, #route { --titlebar: #f3effa; border-width: 2px; }
-#panel:is([data-tab='projects'], [data-tab='ai-lab']) .titlebar, #project .titlebar, #route .titlebar { border-bottom: 1px solid var(--hairline); }
-#panel:is([data-tab='projects'], [data-tab='ai-lab']) #caption::before { content: none; }
+/* Projects */
 #projects { padding: 28px 32px 20px; font-family: var(--sans); }
 #projects h2 { margin: 0 0 12px; font-size: 24px; }
 .card {
@@ -255,23 +249,28 @@ dialog button { padding: 6px 12px; }
 .labfoot a { white-space: nowrap; }
 
 /* Contact */
-#contact { padding: 4%; color: #402a57; text-align: center; }
-#contact h2 { margin: 0; color: #da387d; font-size: clamp(23px, 4vw, 34px); text-shadow: 2px 2px #4b2959; }
-#contact p { max-width: 54ch; margin: 16px auto 22px; font-size: 16px; }
-#letter { padding: 16px; background: #fff6fa; border: 2px solid; border-radius: 8px; font-size: 15px; text-align: left; }
-#letter :is(label, small) { display: block; margin-bottom: 12px; }
-#letter small { font: 14px/1.4 var(--sans); }
+#panel[data-tab='contact'] { width: min(600px, 94vw); }
+#contact { padding: 28px 32px 32px; font-family: var(--sans); font-weight: normal; }
+#contact h2 { margin: 0 0 10px; font-size: 24px; }
+#contact p { margin: 0 0 22px; font-size: 16px; }
+#letter :is(label, small) { display: block; margin-bottom: 16px; }
+#letter label { font-size: 14px; font-weight: 600; }
+#letter small { color: var(--quiet); font-size: 13px; line-height: 1.5; }
 #letter :is(input, textarea) {
   display: block;
   width: 100%;
-  margin-top: 5px;
-  padding: 9px;
-  color: #392238;
-  border: 2px solid #503867;
-  border-radius: 5px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #a596b8;
+  border-radius: 6px;
   font: 16px var(--sans);
   resize: vertical;
 }
+#letter :is(input, textarea):focus { border-color: var(--rose); outline: 2px solid #b82c7033; }
+#letter button { padding: 10px 18px; color: white; background: var(--ink); border: 0; border-radius: 6px; box-shadow: none; font-size: 15px; font-weight: 600; }
+#letter button:is(:hover, :focus-visible) { background: var(--rose); transform: none; }
 
 /* Small screens */
 @media (max-width: 800px) {
@@ -280,6 +279,8 @@ dialog button { padding: 6px 12px; }
   .profiles a { gap: 4px; margin: 6px 0; padding: 5px 7px; font-size: 12px; }
 }
 @media (max-width: 700px) {
+  .tools { padding-inline: 12px; }
+  #paper, #contact { padding: 20px; }
   #projects { padding: 20px 12px; }
   #projects h2 { padding-left: 12px; }
   .card { grid-template-columns: 1fr; }
