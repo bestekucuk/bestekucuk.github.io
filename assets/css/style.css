@@ -265,14 +265,6 @@ dialog button { padding: 6px 12px; }
   resize: vertical;
 }
 
-/* Game */
-#trip { width: min(560px, 94vw); text-align: center; }
-.inside { padding: 14px; }
-.inside button { margin-bottom: 6px; font-size: 14px; }
-#msg { min-height: 3.2em; }
-#town { display: block; width: 100%; max-width: 65vh; margin: 10px auto; border: 3px solid #43224d; cursor: pointer; touch-action: manipulation; }
-#stats { margin: 12px auto; }
-
 /* Small screens */
 @media (max-width: 800px) {
   .topbar { flex-wrap: wrap; row-gap: 10px; }

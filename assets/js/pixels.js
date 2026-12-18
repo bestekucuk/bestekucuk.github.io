@@ -1,12 +1,12 @@
 // Everything drawn on canvas: the title, the robot and the sunset background.
 
-export function context(canvas, width, height) {
+function context(canvas, width, height) {
   canvas.width = width
   canvas.height = height
   return canvas.getContext('2d')
 }
 
-export function rect(g, x, y, width, height, color) {
+function rect(g, x, y, width, height, color) {
   g.fillStyle = color
   g.fillRect(Math.round(x), Math.round(y), width, height)
 }
